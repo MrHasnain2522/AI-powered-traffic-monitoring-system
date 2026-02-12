@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - AI Traffic Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-dark.css') }}">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <ul>
+        <li><a href="{{ url_for('index') }}" class="nav-link">HOME</a></li>
+        <li><a href="{{ url_for('dashboard') }}" class="nav-link active">DASHBOARD</a></li>
+        <li><a href="{{ url_for('records') }}" class="nav-link">RECORDS</a></li>
+        <li><a href="{{ url_for('contact') }}" class="nav-link">ABOUT US</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <div class="logo-btn">LOGO</div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Content -->
+  <section style="padding: 60px 50px; position: relative; z-index: 1;">
+    <h2 style="text-align: center; font-size: 40px; font-weight: 700; margin: 0 0 60px 0; letter-spacing: 2px; background: linear-gradient(135deg, #64C8FF 0%, #4A90E2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">📊 REAL-TIME DASHBOARD</h2>
+
+    <!-- Summary -->
+    <div style="background: rgba(15, 30, 50, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(100, 200, 255, 0.2); border-radius: 20px; padding: 40px; margin: 0 auto 40px; max-width: 800px; box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);">
+      <h3 style="color: #64C8FF; margin-top: 0; font-size: 28px; margin-bottom: 20px;">Summary</h3>
+      <pre style="color: #b0c4d4; font-family: 'Consolas', monospace; font-size: 16px; line-height: 1.8; margin: 0;">{{ summary }}</pre>
+    </div>
+
+    <!-- Charts -->
+    <div style="display: flex; gap: 30px; margin: 40px auto; flex-wrap: wrap; justify-content: center; max-width: 1200px;">
+      {% if pie %}
+      <div style="background: rgba(15, 30, 50, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(100, 200, 255, 0.2); border-radius: 20px; padding: 30px; box-shadow: 0 0 30px rgba(0, 0, 0, 0.3); text-align: center;">
+        <h3 style="color: #64C8FF; margin-top: 0;">Helmet vs No Helmet</h3>
+        <img src="{{ url_for('static', filename=pie.replace('static/', '')) }}" 
+             style="max-width: 100%; height: auto; border-radius: 10px;">
+      </div>
+      {% endif %}
+
+      {% if bar %}
+      <div style="background: rgba(15, 30, 50, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(100, 200, 255, 0.2); border-radius: 20px; padding: 30px; box-shadow: 0 0 30px rgba(0, 0, 0, 0.3); text-align: center;">
+        <h3 style="color: #64C8FF; margin-top: 0;">Detections Over Time</h3>
+        <img src="{{ url_for('static', filename=bar.replace('static/', '')) }}" 
+             style="max-width: 100%; height: auto; border-radius: 10px;">
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Back Button -->
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="{{ url_for('index') }}" class="cta-button">⬅ Back to Home</a>
+    </div>
+  </section>
+
+</body>
+</html>

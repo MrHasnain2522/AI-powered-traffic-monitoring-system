@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detection Results - AI Traffic Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-dark.css') }}">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <ul>
+        <li><a href="{{ url_for('index') }}" class="nav-link">HOME</a></li>
+        <li><a href="{{ url_for('dashboard') }}" class="nav-link">DASHBOARD</a></li>
+        <li><a href="{{ url_for('records') }}" class="nav-link">RECORDS</a></li>
+        <li><a href="{{ url_for('contact') }}" class="nav-link">ABOUT US</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <div class="logo-btn">LOGO</div>
+    </div>
+  </nav>
+
+  <!-- Results Container -->
+  <div class="results-container" style="background: rgba(15, 30, 50, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(100, 200, 255, 0.2); border-radius: 20px; padding: 40px; margin: 40px auto; max-width: 1000px; box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);">
+    <h2 style="text-align: center; font-size: 36px; color: #64C8FF; margin-bottom: 30px; letter-spacing: 2px;">🚦 DETECTION RESULTS</h2>
+
+    {% if image %}
+      <div class="result-box">
+        <h3>Processed Image</h3>
+        <img src="{{ url_for('static', filename=image) }}" alt="Detection Result" class="result-media">
+      </div>
+    {% endif %}
+
+    {% if video %}
+      <div class="result-box">
+        <h3>Processed Video</h3>
+        <video controls class="result-media">
+          <source src="{{ url_for('static', filename=video) }}" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      </div>
+    {% endif %}
+
+    <!-- Logs -->
+    <div style="background: rgba(15, 30, 50, 0.4); border: 1px solid rgba(100, 200, 255, 0.2); border-radius: 10px; padding: 20px; margin: 30px 0;">
+      <h3 style="color: #64C8FF; margin-top: 0;">Detection Logs</h3>
+      <pre style="color: #b0c4d4; font-family: 'Consolas', monospace; margin: 0;">{{ logs }}</pre>
+    </div>
+
+    <!-- Alert Section -->
+    {% if alert %}
+    <div style="background: rgba(255, 100, 100, 0.1); border: 2px solid #ff0000; border-radius: 15px; padding: 25px; margin: 30px 0; text-align: center;">
+      <h3 style="color: #ff0000; margin-top: 0; font-size: 24px;">🚨 Alert Triggered!</h3>
+      <audio id="alertSound">
+        <source src="{{ url_for('static', filename=alert) }}" type="audio/wav">
+      </audio>
+      <p style="color:#ff6b6b; font-weight:bold; font-size: 16px;">⚠ No Helmet Detected! Alert Sound Triggered.</p>
+      <button id="playAlert" class="upload-btn" style="display:none;">🔊 Play Alert</button>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        let sound = document.getElementById("alertSound");
+        let playBtn = document.getElementById("playAlert");
+
+        // Try autoplay
+        sound.play().catch(() => {
+          console.log("🔇 Autoplay blocked, waiting for button click...");
+          playBtn.style.display = "inline-block";
+        });
+
+        playBtn.addEventListener("click", () => {
+          sound.play();
+        });
+      });
+    </script>
+    {% endif %}
+
+    <!-- Navigation Buttons -->
+    <div style="display: flex; gap: 20px; justify-content: center; margin-top: 40px;">
+      <a href="{{ url_for('index') }}" class="cta-button">⬅ Back to Home</a>
+      <a href="{{ url_for('dashboard') }}" class="cta-button">📊 View Dashboard</a>
+    </div>
+  </div>
+
+</body>
+</html>
+

@@ -1,0 +1,32 @@
+# Virtual Environment
+env/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Model Files
+*.pt
+*.pth
+
+# Videos & Large Files
+*.mp4
+*.avi
+*.mov
+
+# Database
+*.db
+
+# Uploads & Outputs
+static/uploads/
+static/outputs/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Detection Records - AI Traffic Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modern-dark.css') }}">
+<style>
+    /* Full-page background with traffic-themed image */
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background:
+            linear-gradient(rgba(30, 60, 114, 0.8), rgba(42, 82, 152, 0.8)),
+            url('{{ url_for("static", filename="records.png1.jpg") }}') no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+    }
+
+    header.admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    header.admin-header h1 {
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .btn-logout {
+        padding: 10px 20px;
+        background: #fff;
+        color: #1e3c72;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-logout:hover {
+        background: #f0f0f0;
+    }
+
+    main.admin-main {
+        padding: 60px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    table.records-table {
+        width: 95%;
+        border-collapse: collapse;
+        background: rgba(15, 30, 50, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+
+    table.records-table th, table.records-table td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+    }
+
+    table.records-table th {
+        background: rgba(100, 200, 255, 0.2);
+        color: #64C8FF;
+        font-weight: bold;
+    }
+
+    table.records-table td {
+        color: #b0c4d4;
+    }
+
+    table.records-table tr:hover {
+        background: rgba(100, 200, 255, 0.05);
+    }
+
+    table.records-table img {
+        max-height: 80px;
+        border-radius: 6px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+    }
+
+    .yes { color: #ff6b6b; font-weight: bold; }
+    .no { color: #51cf66; font-weight: bold; }
+
+    .btn-delete {
+        padding: 8px 15px;
+        background: #fff;
+        color: #1e3c72;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-delete:hover {
+        background: #f0f0f0;
+    }
+
+    h2.section-title {
+        text-align: center;
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 40px;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, #64C8FF 0%, #4A90E2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .cta-button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: #fff;
+        color: #1e3c72;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .cta-button:hover {
+        background: #f0f0f0;
+    }
+
+</style>
+</head>
+<body>
+
+<header class="admin-header">
+    <h1>Admin Detection Records</h1>
+    <a href="{{ url_for('admin_logout') }}" class="btn-logout">Logout</a>
+</header>
+
+<main class="admin-main">
+    <h2 class="section-title">📜 DETECTION RECORDS</h2>
+
+    {% if records %}
+    <table class="records-table">
+        <tr>
+            <th>ID</th>
+            <th>Timestamp</th>
+            <th>Class</th>
+            <th>Alert</th>
+            <th>Annotated Image</th>
+            <th>Plate Crop</th>
+            <th>Action</th>
+        </tr>
+        {% for row in records %}
+        <tr>
+            <td>{{ row['id'] }}</td>
+            <td>{{ row['timestamp'] }}</td>
+            <td>{{ row['cls_name'] }}</td>
+            <td>{% if row['alert'] == 'YES' %}<span class="yes">🚨 YES</span>{% else %}<span class="no">✅ NO</span>{% endif %}</td>
+            <td>{% if row['image_path'] %}<img src="{{ url_for('static', filename=row['image_path'].replace('static/', '')) }}">{% endif %}</td>
+            <td>{% if row['crop_path'] %}<img src="{{ url_for('static', filename=row['crop_path'].replace('static/', '')) }}">{% endif %}</td>
+            <td><a href="{{ url_for('admin_delete', id=row['id']) }}" class="btn-delete">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p style="text-align:center; color:#b0c4d4; font-size:18px;">No records found.</p>
+    {% endif %}
+
+    <a href="{{ url_for('admin_panel') }}" class="cta-button">⬅ Back to Admin Panel</a>
+</main>
+
+</body>
+</html>

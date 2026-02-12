@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel - AI Traffic Detection</title>
+<style>
+    /* Full-page background with image */
+    body, html {
+        height: 100%;
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url("{{ url_for('static', filename='login page.png') }}") no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+        position: relative;
+    }
+
+    /* Overlay to darken the background */
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 50, 0.6); /* dark blue overlay */
+        z-index: 0;
+    }
+
+    /* Main container */
+    .admin-container {
+        position: relative;
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 50px 60px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+        text-align: center;
+        width: 400px;
+    }
+
+    /* Header */
+    .admin-container h1 {
+        margin-bottom: 40px;
+        font-size: 32px;
+        letter-spacing: 1px;
+    }
+
+    /* Buttons */
+    .admin-container .btn-primary, .btn-logout {
+        display: inline-block;
+        width: 100%;
+        padding: 15px;
+        margin: 10px 0;
+        font-size: 16px;
+        text-decoration: none;
+        color: #000;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        background-color: #fff; /* Full white buttons */
+        font-weight: bold;
+    }
+
+    /* Hover effect for buttons */
+    .btn-primary:hover, .btn-logout:hover {
+        background-color: #e0e0e0;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Error message */
+    .error-msg {
+        color: #ff4b4b;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="admin-container">
+    <h1>Admin Panel</h1>
+
+    <a href="{{ url_for('admin_logout') }}" class="btn-logout">Logout</a>
+    <a href="{{ url_for('admin_records') }}" class="btn-primary">View All Records</a>
+    <a href="{{ url_for('dashboard') }}" class="btn-primary">Analytics Dashboard</a>
+</div>
+
+</body>
+</html>
